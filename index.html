@@ -25,7 +25,7 @@
                 <a href="#pricing">Pricing</a>
                 <a href="#faqs">FAQs</a>
                 <a href="privacy.html">Privacy</a>
-                <a href="mailto:sawsasha26@gmail.com">Support</a>
+                <a href="mailto:sawsasha26@gmail.com?subject=Sown%20%E2%80%94%20Contact">Contact us</a>
             </nav>
             <a href="https://apps.apple.com/gb/app/sown/id6759169438" class="nav-cta">Download</a>
         </div>
@@ -87,11 +87,11 @@
                             <div class="imessage-day-divider">Today</div>
 
                             <div class="imessage-row row-incoming" data-threshold="0.12">
-                                <div class="imessage-msg msg-incoming">53% of people want to cut down on their phone use.<sup><a href="https://www.harmonyhit.com/phone-screen-time-statistics/" target="_blank" rel="noopener">1</a></sup></div>
+                                <div class="imessage-msg msg-incoming msg-link" data-href="https://www.harmonyhit.com/phone-screen-time-statistics/" role="link" tabindex="0"><span class="msg-highlight">53%</span> of people want to cut down on their phone use.<sup>1</sup></div>
                             </div>
 
                             <div class="imessage-row row-incoming" data-threshold="0.28">
-                                <div class="imessage-msg msg-incoming">Studies link phone time to putting off what actually matters.<sup><a href="https://www.sciencedirect.com/science/article/abs/pii/S0165032723013794" target="_blank" rel="noopener">2</a></sup></div>
+                                <div class="imessage-msg msg-incoming msg-link" data-href="https://www.sciencedirect.com/science/article/abs/pii/S0165032723013794" role="link" tabindex="0">Studies link phone time to putting off what actually matters.<sup>2</sup></div>
                             </div>
 
                             <div class="imessage-row row-outgoing" data-threshold="0.44">
@@ -282,7 +282,7 @@
         <nav>
             <a href="privacy.html">Privacy</a>
             <span class="divider">|</span>
-            <a href="mailto:sawsasha26@gmail.com">Support</a>
+            <a href="mailto:sawsasha26@gmail.com?subject=Sown%20%E2%80%94%20Contact">Contact us</a>
         </nav>
         <p class="copyright">&copy; 2026 Alexander Saw. All rights reserved.</p>
     </footer>
@@ -294,11 +294,13 @@
         }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-        // Paper bg parallax + header shadow on scroll
+        // Paper bg parallax (wraps every line-spacing so lines extend forever) + header shadow
         const siteHeader = document.getElementById('siteHeader');
+        const paperBg = document.getElementById('paperBg');
+        const LINE_SPACING = 32;
         window.addEventListener('scroll', () => {
-            document.getElementById('paperBg').style.transform =
-                'translateY(' + (-window.scrollY * 0.08) + 'px)';
+            const offset = (window.scrollY * 0.08) % LINE_SPACING;
+            paperBg.style.transform = 'translateY(' + (-offset) + 'px)';
             siteHeader.classList.toggle('scrolled', window.scrollY > 12);
         }, { passive: true });
 
@@ -308,6 +310,15 @@
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         if (painSection && imRows.length) {
+            // Click-to-open for source bubbles
+            painSection.querySelectorAll('.msg-link[data-href]').forEach(el => {
+                const go = () => window.open(el.dataset.href, '_blank', 'noopener');
+                el.addEventListener('click', go);
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+                });
+            });
+
             if (prefersReducedMotion) {
                 imRows.forEach(r => r.classList.add('revealed'));
             } else {

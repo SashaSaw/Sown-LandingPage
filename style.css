@@ -723,11 +723,15 @@ body {
 /* ===== Footer ===== */
 footer {
     text-align: center;
-    padding-top: 28px;
+    padding: 40px 24px 56px;
+    margin: 40px auto 0;
+    max-width: 900px;
     border-top: 1px solid var(--line-medium);
+    position: relative;
+    z-index: 1;
 }
 
-footer nav { margin-bottom: 12px; }
+footer nav { margin-bottom: 14px; }
 
 footer a {
     color: var(--ink-blue);
@@ -1705,7 +1709,38 @@ footer a:hover { color: var(--amber); text-decoration: underline; }
 .msg-outgoing sup a { color: rgba(255, 255, 255, 0.9); opacity: 0.9; }
 
 .imessage-row.revealed .imessage-msg {
-    visibility: visible;
+    visibility: visible !important;
+}
+
+/* Clickable source bubbles (messages 1 & 2) */
+.msg-link {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.imessage-row.revealed .msg-link:hover {
+    background-color: #D1D1D6;
+}
+
+.msg-link sup {
+    font-size: 0.7em;
+    font-weight: 600;
+    margin-left: 3px;
+    color: var(--amber);
+    vertical-align: super;
+    line-height: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.msg-highlight {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--amber);
 }
 
 /* (Typing indicator deferred — keeping reveal logic simple first) */
